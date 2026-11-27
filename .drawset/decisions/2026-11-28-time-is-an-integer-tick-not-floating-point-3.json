@@ -1,0 +1,32 @@
+{
+  "id": "D-20",
+  "area": "Data",
+  "title": "Time is an integer tick, not floating-point seconds",
+  "chose": "Tick at 254 016 000 000 per second",
+  "over": [
+    {
+      "name": "Floating-point seconds",
+      "why": "It is simpler, but frame and sample positions drift over a long timeline."
+    }
+  ],
+  "because": "That rate divides evenly into every broadcast frame rate and every common audio sample rate, so frames and samples never drift.",
+  "tradeoff": "Every time value has to be converted, and the unit is unfamiliar to most readers.",
+  "reversibility": "hard",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "project",
+    "render"
+  ],
+  "refs": [
+    "crates/time/src/lib.rs"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "docs/architecture.md §2",
+    "crates/time/src/lib.rs"
+  ],
+  "needsConfirm": true
+}

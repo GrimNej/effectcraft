@@ -1,0 +1,689 @@
+{
+  "components": [
+    {
+      "id": "desktop",
+      "place": [
+        1,
+        1
+      ],
+      "label": "Desktop app",
+      "sublabel": "egui on eframe",
+      "type": "frontend",
+      "does": "Shows the panels an artist works in: Project, Composition, Timeline, Effect Controls and Effects. People draw masks, set keyframes and watch the preview here.",
+      "files": [
+        "apps/effectcraft/",
+        "crates/ui-egui/"
+      ],
+      "inside": [
+        {
+          "id": "desktop-shell",
+          "label": "App shell",
+          "does": "Opens the window, the native menu bar and the audio output for the desktop app.",
+          "files": [
+            "apps/effectcraft/src/main.rs",
+            "apps/effectcraft/src/window.rs",
+            "apps/effectcraft/src/native_menu.rs",
+            "apps/effectcraft/src/audio_out.rs"
+          ]
+        },
+        {
+          "id": "desktop-panels",
+          "label": "Docked panels",
+          "does": "Lays the panels out in a dockable arrangement and redraws them each frame.",
+          "files": [
+            "crates/ui-egui/src/dock.rs",
+            "crates/ui-egui/src/dock_ui.rs",
+            "crates/ui-egui/src/dock_shared.rs"
+          ]
+        },
+        {
+          "id": "desktop-timeline",
+          "label": "Timeline",
+          "does": "Shows the layers, their properties and their keyframes, and lets people edit them.",
+          "files": [
+            "crates/ui-egui/src/panels/timeline.rs",
+            "crates/ui-egui/src/panels/mod.rs"
+          ]
+        },
+        {
+          "id": "desktop-viewer",
+          "label": "Composition viewer",
+          "does": "Shows the composition frame and lets people draw masks, place puppet pins and pick values from the canvas.",
+          "files": [
+            "crates/ui-egui/src/panels/viewer.rs"
+          ]
+        },
+        {
+          "id": "desktop-menus",
+          "label": "Menu commands",
+          "does": "Turns every menu item into an engine command the app runs by id.",
+          "files": [
+            "crates/ui-egui/src/menus.rs",
+            "crates/engine/src/menus.rs",
+            "crates/engine/src/commands/mod.rs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine",
+      "place": [
+        1,
+        2
+      ],
+      "label": "Command engine",
+      "sublabel": "crates/engine",
+      "type": "backend",
+      "does": "Holds the open project and every action as a command with an id. The menus, the command line and the agent tools all run the same commands.",
+      "files": [
+        "crates/engine/"
+      ],
+      "inside": [
+        {
+          "id": "engine-commands",
+          "label": "Command registry",
+          "does": "Keeps every action as an id with a label, a menu path, a shortcut and parameters.",
+          "files": [
+            "crates/engine/src/commands/",
+            "crates/engine/src/commands/mod.rs"
+          ]
+        },
+        {
+          "id": "engine-session",
+          "label": "Session",
+          "does": "Holds the open project, the undo history and the editor state that the panels read.",
+          "files": [
+            "crates/engine/src/lib.rs",
+            "crates/engine/src/history.rs",
+            "crates/engine/src/state.rs"
+          ]
+        },
+        {
+          "id": "engine-preview",
+          "label": "Preview player",
+          "does": "Plays the composition in the viewer and keeps the sound in step with the picture.",
+          "files": [
+            "crates/engine/src/preview.rs",
+            "crates/engine/src/media_cache.rs"
+          ]
+        },
+        {
+          "id": "engine-jobs",
+          "label": "Background work",
+          "does": "Runs renders and analyses off the interface thread so the window stays responsive.",
+          "files": [
+            "crates/engine/src/jobs.rs",
+            "crates/engine/src/offload.rs"
+          ]
+        },
+        {
+          "id": "engine-renderqueue",
+          "label": "Render queue",
+          "does": "Keeps the queued items and the output settings a person chose for each.",
+          "files": [
+            "crates/engine/src/render_queue.rs"
+          ]
+        },
+        {
+          "id": "engine-prefs",
+          "label": "Settings and shortcuts",
+          "does": "Holds the preferences, the keyboard shortcut presets and the auto-save rules.",
+          "files": [
+            "crates/engine/src/prefs.rs",
+            "crates/engine/src/shortcuts.rs",
+            "crates/engine/src/autosave.rs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "render",
+      "place": [
+        1,
+        3
+      ],
+      "label": "Compositor",
+      "sublabel": "crates/render",
+      "type": "backend",
+      "does": "Draws the composition frame by frame. It walks the layers from bottom to top, applies masks, effects and transforms, and blends the result.",
+      "files": [
+        "crates/render/"
+      ],
+      "inside": [
+        {
+          "id": "render-comp",
+          "label": "Composition renderer",
+          "does": "Draws each visible layer and blends it into the accumulator in the layer's blend mode.",
+          "files": [
+            "crates/render/src/lib.rs"
+          ]
+        },
+        {
+          "id": "render-eval",
+          "label": "Property evaluation",
+          "does": "Reads the value of a property at a time, following keyframes and expressions.",
+          "files": [
+            "crates/render/src/eval.rs"
+          ]
+        },
+        {
+          "id": "render-masks",
+          "label": "Masks and shapes",
+          "does": "Turns masks and shape contents into the coverage that hides pixels.",
+          "files": [
+            "crates/render/src/masks.rs",
+            "crates/render/src/shapes.rs",
+            "crates/render/src/shapes/"
+          ]
+        },
+        {
+          "id": "render-3d",
+          "label": "3D compositing",
+          "does": "Lays the 3D layers out through the camera and light, with motion blur samples.",
+          "files": [
+            "crates/render/src/three_d/",
+            "crates/render/src/three_d/light.rs"
+          ]
+        },
+        {
+          "id": "render-cache",
+          "label": "Layer cache",
+          "does": "Keeps rendered layers in memory and on disk so scrubbing through a timeline stays fast.",
+          "files": [
+            "crates/render/src/cache.rs",
+            "crates/render/src/cache/",
+            "crates/render/src/disk_cache.rs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project",
+      "place": [
+        1,
+        4
+      ],
+      "label": "Project document",
+      "sublabel": ".ecproj JSON",
+      "type": "database",
+      "does": "Keeps the document: items, compositions, layers and every animatable property. It saves as JSON so the file can be read and diffed in version control.",
+      "files": [
+        "crates/project/"
+      ],
+      "inside": [
+        {
+          "id": "project-model",
+          "label": "Document model",
+          "does": "Says what a project holds: items, compositions, layers and how they relate.",
+          "files": [
+            "crates/project/src/lib.rs"
+          ]
+        },
+        {
+          "id": "project-props",
+          "label": "Property tree",
+          "does": "Gives every animatable value a path such as transform/position, so commands and agents can name it.",
+          "files": [
+            "crates/project/src/props.rs"
+          ]
+        },
+        {
+          "id": "project-file",
+          "label": "Project file",
+          "does": "Reads and writes the project as JSON, and checks the text reads back before anything is written.",
+          "files": [
+            "crates/project/src/build.rs",
+            "crates/project/src/lib.rs"
+          ]
+        },
+        {
+          "id": "project-styles",
+          "label": "Layer styles",
+          "does": "Holds the nine layer styles and the render queue entries of the project.",
+          "files": [
+            "crates/project/src/styles.rs",
+            "crates/project/src/render_queue.rs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "place": [
+        1,
+        5
+      ],
+      "label": "Output encoders",
+      "sublabel": "crates/export",
+      "type": "backend",
+      "does": "Writes the finished frames to a file: H.264, HEVC, AV1, ProRes, WebM, PNG, TIFF, EXR, GIF, WAV and AIFF, all with EffectCraft's own encoders.",
+      "files": [
+        "crates/export/"
+      ],
+      "inside": [
+        {
+          "id": "export-pipeline",
+          "label": "Render pipeline",
+          "does": "Turns the rendered frames into a file using the settings the person chose.",
+          "files": [
+            "crates/export/src/pipeline.rs",
+            "crates/export/src/out.rs"
+          ]
+        },
+        {
+          "id": "export-video",
+          "label": "Video encoders",
+          "does": "Writes the H.264, HEVC, AV1, ProRes and WebM files from EffectCraft's own encoders.",
+          "files": [
+            "crates/export/src/encode.rs",
+            "crates/export/src/hevc_av1.rs",
+            "crates/export/src/webm.rs",
+            "crates/export/src/webm_av1.rs"
+          ]
+        },
+        {
+          "id": "export-still",
+          "label": "Stills and sound",
+          "does": "Writes the PNG, JPEG, TIFF, EXR, GIF, WAV and AIFF files.",
+          "files": [
+            "crates/export/src/uncompressed.rs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "place": [
+        2,
+        3
+      ],
+      "label": "Effect library",
+      "sublabel": "crates/effects",
+      "type": "backend",
+      "does": "Holds the 306 effects After Effects offers and computes them on the CPU for previews and reference renders.",
+      "files": [
+        "crates/effects/"
+      ],
+      "inside": [
+        {
+          "id": "effects-catalog",
+          "label": "Effect catalog",
+          "does": "Lists every effect with its parameter names, their order and their defaults.",
+          "files": [
+            "crates/effects/src/catalog.rs",
+            "crates/effects/src/lib.rs"
+          ]
+        },
+        {
+          "id": "effects-cpu",
+          "label": "Effect implementations",
+          "does": "Computes the colour, distort, generate, keying and stylize effects on the CPU.",
+          "files": [
+            "crates/effects/src/color_fx.rs",
+            "crates/effects/src/distort.rs",
+            "crates/effects/src/generate.rs",
+            "crates/effects/src/keying.rs"
+          ]
+        },
+        {
+          "id": "effects-sim",
+          "label": "Simulations",
+          "does": "Runs the particle, card, shatter and puppet simulations.",
+          "files": [
+            "crates/effects/src/sim.rs",
+            "crates/effects/src/sim2.rs",
+            "crates/effects/src/psim.rs",
+            "crates/effects/src/puppet/"
+          ]
+        },
+        {
+          "id": "effects-paint",
+          "label": "Paint and roto",
+          "does": "Draws strokes and does the Roto Brush and the mocha shape tracking.",
+          "files": [
+            "crates/effects/src/paint.rs",
+            "crates/effects/src/roto.rs",
+            "crates/effects/src/mocha_shape.rs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "place": [
+        2,
+        2
+      ],
+      "label": "Footage",
+      "sublabel": "crates/media",
+      "type": "backend",
+      "does": "Decodes the footage an artist imports. Video and audio come from FilmCraft's pure-Rust codecs, and Photoshop, SVG and image sequences open as footage too.",
+      "files": [
+        "crates/media/"
+      ],
+      "inside": [
+        {
+          "id": "media-decode",
+          "label": "Video and audio decoding",
+          "does": "Reads the frames and the sound of an imported movie with FilmCraft's codecs.",
+          "files": [
+            "crates/media/src/lib.rs",
+            "crates/media/src/probe.rs",
+            "crates/media/src/stream.rs"
+          ]
+        },
+        {
+          "id": "media-stills",
+          "label": "Stills and sequences",
+          "does": "Opens Photoshop, SVG and layered image files, and image sequences, as footage.",
+          "files": [
+            "crates/media/src/layered.rs",
+            "crates/media/src/convert.rs",
+            "crates/media/src/webp_anim.rs",
+            "crates/media/src/gif_anim.rs"
+          ]
+        },
+        {
+          "id": "media-pool",
+          "label": "Frame pool",
+          "does": "Hands decoded frames to the compositor without copying them again.",
+          "files": [
+            "crates/media/src/pool.rs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gpu",
+      "place": [
+        2,
+        4
+      ],
+      "label": "GPU compositor",
+      "sublabel": "wgpu compute shaders",
+      "type": "backend",
+      "does": "Runs the same composition on the GPU with wgpu compute shaders. Every GPU effect is checked against the CPU one so the results match.",
+      "files": [
+        "crates/gpu/"
+      ],
+      "inside": [
+        {
+          "id": "gpu-compositor",
+          "label": "GPU compositor",
+          "does": "Draws the composition on the GPU and reads the result back for the preview and the render.",
+          "files": [
+            "crates/gpu/src/lib.rs",
+            "crates/gpu/src/context.rs",
+            "crates/gpu/src/readback.rs"
+          ]
+        },
+        {
+          "id": "gpu-effects",
+          "label": "GPU effects",
+          "does": "Runs the effects that have a GPU version, checked against the CPU result.",
+          "files": [
+            "crates/gpu/src/fx_color.rs",
+            "crates/gpu/src/fx_distort.rs",
+            "crates/gpu/src/fx_sim.rs"
+          ]
+        },
+        {
+          "id": "gpu-3d",
+          "label": "GPU 3D and particles",
+          "does": "Does the 3D layers, the depth of field and the particle systems on the GPU.",
+          "files": [
+            "crates/gpu/src/adv3d.rs",
+            "crates/gpu/src/classic3d.rs",
+            "crates/gpu/src/bokeh.rs",
+            "crates/gpu/src/particles.rs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cli",
+      "place": [
+        0,
+        1
+      ],
+      "label": "Command line",
+      "sublabel": "effectcraft-cli",
+      "type": "frontend",
+      "does": "Runs EffectCraft from the shell. It can set a property, render a video or a frame, or start the MCP server, and prints JSON.",
+      "files": [
+        "apps/effectcraft-cli/"
+      ],
+      "inside": [
+        {
+          "id": "cli-commands",
+          "label": "One-shot commands",
+          "does": "Runs one engine command from the shell and prints the result as JSON.",
+          "files": [
+            "apps/effectcraft-cli/src/main.rs"
+          ]
+        },
+        {
+          "id": "cli-render",
+          "label": "Headless render",
+          "does": "Renders frames, videos and the project's render queue without opening a window.",
+          "files": [
+            "apps/effectcraft-cli/src/main.rs",
+            "apps/effectcraft-cli/tests/"
+          ]
+        },
+        {
+          "id": "cli-template",
+          "label": "Render templates",
+          "does": "Fills a saved render template with values and renders it.",
+          "files": [
+            "apps/effectcraft-cli/src/template.rs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcp",
+      "place": [
+        0,
+        2
+      ],
+      "label": "Agent tools",
+      "sublabel": "MCP server",
+      "type": "external",
+      "does": "Lets an AI agent drive EffectCraft over the Model Context Protocol. It can run commands, read the project tree and render frames, with or without the desktop app open.",
+      "files": [
+        "crates/automation/"
+      ],
+      "inside": [
+        {
+          "id": "mcp-server",
+          "label": "MCP server",
+          "does": "Speaks the Model Context Protocol over stdio so an agent can talk to the app.",
+          "files": [
+            "crates/automation/src/server.rs"
+          ]
+        },
+        {
+          "id": "mcp-tools",
+          "label": "Tool catalogue",
+          "does": "Lists the command, project, property, keyframe and frame tools an agent can call.",
+          "files": [
+            "crates/automation/src/tools.rs"
+          ]
+        },
+        {
+          "id": "mcp-bridge",
+          "label": "Bridge to the running app",
+          "does": "Forwards tool calls to the open desktop app and takes screenshots of it.",
+          "files": [
+            "crates/automation/src/bridge.rs",
+            "crates/automation/src/backend.rs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "script",
+      "place": [
+        0,
+        3
+      ],
+      "label": "Scripting",
+      "sublabel": "After Effects scripting",
+      "type": "backend",
+      "does": "Runs JavaScript with the After Effects object model. A script reads the project and edits it only through commands, so every change is undoable.",
+      "files": [
+        "crates/script/"
+      ],
+      "inside": [
+        {
+          "id": "script-runtime",
+          "label": "Script runtime",
+          "does": "Runs JavaScript in a Boa engine and hands it the session through one channel.",
+          "files": [
+            "crates/script/src/runtime.rs",
+            "crates/script/src/lib.rs"
+          ]
+        },
+        {
+          "id": "script-prelude",
+          "label": "Object model",
+          "does": "Defines app, project, layers, properties, text and the render queue for scripts.",
+          "files": [
+            "crates/script/src/prelude.js",
+            "crates/script/src/model.rs"
+          ]
+        },
+        {
+          "id": "script-ui",
+          "label": "ScriptUI panels",
+          "does": "Lets a script open its own dialogs and panels inside the app.",
+          "files": [
+            "crates/script/src/scriptui.js",
+            "crates/script/src/ui.rs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "place": [
+        0,
+        4
+      ],
+      "label": "Browser app",
+      "sublabel": "WebAssembly build",
+      "type": "frontend",
+      "does": "Runs the whole app in a browser from WebAssembly. Renders and analyses go to a Web Worker so the page stays responsive.",
+      "files": [
+        "apps/effectcraft-web/"
+      ],
+      "inside": [
+        {
+          "id": "web-app",
+          "label": "Browser build",
+          "does": "Loads the app and the interface into the browser tab.",
+          "files": [
+            "apps/effectcraft-web/src/",
+            "apps/effectcraft-web/web/host.js"
+          ]
+        },
+        {
+          "id": "web-worker",
+          "label": "Background worker",
+          "does": "Does the renders and the analyses in a Web Worker and sends the progress back.",
+          "files": [
+            "apps/effectcraft-web/web/worker.js",
+            "apps/effectcraft-web/web/sw.js"
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "c-desktop-engine",
+      "from": "desktop",
+      "to": "engine",
+      "label": "Commands",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-web-engine",
+      "from": "web",
+      "to": "engine",
+      "label": "Commands",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-cli-engine",
+      "from": "cli",
+      "to": "engine",
+      "label": "Commands",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-mcp-engine",
+      "from": "mcp",
+      "to": "engine",
+      "label": "Commands",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-script-engine",
+      "from": "script",
+      "to": "engine",
+      "label": "Script commands",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-engine-render",
+      "from": "engine",
+      "to": "render",
+      "label": "Renders frames",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-engine-project",
+      "from": "engine",
+      "to": "project",
+      "label": "Reads and writes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-render-project",
+      "from": "render",
+      "to": "project",
+      "label": "Reads the document",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-render-effects",
+      "from": "render",
+      "to": "effects",
+      "label": "Effect catalog",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-render-media",
+      "from": "render",
+      "to": "media",
+      "label": "Footage frames",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-render-gpu",
+      "from": "render",
+      "to": "gpu",
+      "label": "GPU path",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-render-export",
+      "from": "render",
+      "to": "export",
+      "label": "Encodes output",
+      "variant": "emphasis"
+    }
+  ]
+}

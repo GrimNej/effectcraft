@@ -1,0 +1,57 @@
+[
+  {
+    "id": "k-commands",
+    "claim": "Every user action is a command with an id that the UI, the CLI and the MCP server share",
+    "file": "crates/engine/src/lib.rs",
+    "anchor": "pub fn execute(&mut self, id: &str, params: Value)",
+    "components": [
+      "engine"
+    ]
+  },
+  {
+    "id": "k-render-order",
+    "claim": "A composition frame is drawn bottom to top over the visible layers",
+    "file": "crates/render/src/lib.rs",
+    "anchor": "pub fn comp_frame(&self, comp_id: ItemId, t: Tick) -> Image",
+    "components": [
+      "render"
+    ]
+  },
+  {
+    "id": "k-time",
+    "claim": "All time is an integer number of ticks at 254 016 000 000 per second",
+    "file": "crates/time/src/lib.rs",
+    "anchor": "pub const TICKS_PER_SECOND: i64 = 254_016_000_000",
+    "components": [
+      "render",
+      "project"
+    ]
+  },
+  {
+    "id": "k-project-json",
+    "claim": "A project is saved as readable JSON that is checked before it is written",
+    "file": "crates/project/src/lib.rs",
+    "anchor": "pub fn to_file_json(&self) -> Result<String, ProjectError>",
+    "components": [
+      "project"
+    ]
+  },
+  {
+    "id": "k-mcp",
+    "claim": "The MCP server speaks the Model Context Protocol over stdio",
+    "file": "crates/automation/src/server.rs",
+    "anchor": "pub struct McpServer",
+    "components": [
+      "mcp"
+    ]
+  },
+  {
+    "id": "k-effects",
+    "claim": "The effect registry holds every effect with its parameters in order",
+    "file": "crates/effects/src/lib.rs",
+    "anchor": "pub fn registry() -> &'static [EffectSpec]",
+    "components": [
+      "effects"
+    ]
+  }
+]

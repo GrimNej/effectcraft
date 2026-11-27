@@ -1,0 +1,33 @@
+{
+  "id": "D-05",
+  "area": "Architecture",
+  "title": "The CPU compositor is the reference, the GPU is checked against it",
+  "chose": "A CPU renderer that defines the correct result, with the GPU compositor compared to it",
+  "over": [
+    {
+      "name": "The GPU as the only renderer",
+      "why": "It would be faster on a good card, but the result would then depend on the graphics driver."
+    }
+  ],
+  "because": "The same composition has to look the same on every machine, and a GPU-only path would make the driver part of the answer.",
+  "tradeoff": "The GPU path needs a second implementation of every effect and a comparison suite.",
+  "reversibility": "medium",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "render",
+    "gpu"
+  ],
+  "refs": [
+    "crates/gpu/src/lib.rs"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "docs/architecture.md §1",
+    "crates/render/src/lib.rs",
+    "crates/gpu/src/tests.rs"
+  ],
+  "needsConfirm": true
+}

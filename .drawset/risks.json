@@ -1,0 +1,98 @@
+[
+  {
+    "id": "R-1",
+    "severity": "medium",
+    "title": "The project is young and lists many gaps against After Effects",
+    "mitigation": "docs/gaps.md ranks the known shortfalls and the work goes through them in order, with fidelity and stability first.",
+    "components": [
+      "engine",
+      "effects"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-2",
+    "severity": "low",
+    "title": "A secret scanner flagged two files",
+    "mitigation": "The gitleaks findings in crates/render/src/disk_cache.rs and crates/effects/src/puppet/mod.rs are checked before release.",
+    "components": [
+      "render",
+      "effects"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-3",
+    "severity": "medium",
+    "title": "The agent instructions point at files that are not in the repository",
+    "mitigation": "CLAUDE.md tells agents to read plan/STATUS.md and plan/execution-plan.md, but the plan directory is gitignored and maintainer-local.",
+    "components": [
+      "engine"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-4",
+    "severity": "medium",
+    "title": "The project is young and lists many gaps against After Effects",
+    "mitigation": "docs/gaps.md ranks the known shortfalls and the work goes through them in order, with fidelity and stability first.",
+    "components": [
+      "engine",
+      "effects"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-5",
+    "severity": "low",
+    "title": "A secret scanner flagged two files",
+    "mitigation": "The gitleaks findings in crates/render/src/disk_cache.rs and crates/effects/src/puppet/mod.rs are checked before release.",
+    "components": [
+      "render",
+      "effects"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-6",
+    "severity": "medium",
+    "title": "The agent instructions point at files that are not in the repository",
+    "mitigation": "CLAUDE.md tells agents to read plan/STATUS.md and plan/execution-plan.md, but the plan directory is gitignored and maintainer-local.",
+    "components": [
+      "engine"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-7",
+    "severity": "medium",
+    "title": "The project is young and lists many gaps against After Effects",
+    "mitigation": "docs/gaps.md ranks the known shortfalls and the work goes through them in order, with fidelity and stability first.",
+    "components": [
+      "engine",
+      "effects"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-8",
+    "severity": "low",
+    "title": "A secret scanner flagged two files",
+    "mitigation": "The gitleaks findings in crates/render/src/disk_cache.rs and crates/effects/src/puppet/mod.rs are checked before release.",
+    "components": [
+      "render",
+      "effects"
+    ],
+    "provenance": "inferred"
+  },
+  {
+    "id": "R-9",
+    "severity": "medium",
+    "title": "The agent instructions point at files that are not in the repository",
+    "mitigation": "CLAUDE.md tells agents to read plan/STATUS.md and plan/execution-plan.md, but the plan directory is gitignored and maintainer-local.",
+    "components": [
+      "engine"
+    ],
+    "provenance": "inferred"
+  }
+]

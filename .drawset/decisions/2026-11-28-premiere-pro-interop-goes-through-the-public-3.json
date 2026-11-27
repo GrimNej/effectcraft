@@ -1,0 +1,31 @@
+{
+  "id": "D-24",
+  "area": "Backend",
+  "title": "Premiere Pro interop goes through the public timeline formats",
+  "chose": "Final Cut Pro 7 XML, FCPXML, OpenTimelineIO, EDL, AAF and OMF",
+  "over": [
+    {
+      "name": "The native .prproj file",
+      "why": "It is what Premiere Pro itself writes, but it has no public specification, so it cannot be read without guessing."
+    }
+  ],
+  "because": "The public formats are what Premiere Pro reads and writes, so the round trip works without reverse engineering a private format.",
+  "tradeoff": "Layers a timeline cannot hold are pre-rendered to ProRes 4444 next to the document.",
+  "reversibility": "medium",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "engine"
+  ],
+  "refs": [
+    "crates/interchange/src/import.rs"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "docs/architecture.md §6a",
+    "crates/interchange/"
+  ],
+  "needsConfirm": true
+}

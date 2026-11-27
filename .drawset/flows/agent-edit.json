@@ -1,0 +1,69 @@
+{
+  "id": "agent-edit",
+  "title": "An agent edits a composition",
+  "summary": "An AI agent calls the MCP server, which runs the same commands the menus run.",
+  "participants": [
+    {
+      "id": "mcp",
+      "label": "Agent tools",
+      "type": "external"
+    },
+    {
+      "id": "engine",
+      "label": "Command engine",
+      "type": "backend"
+    },
+    {
+      "id": "project",
+      "label": "Project document",
+      "type": "database"
+    },
+    {
+      "id": "desktop",
+      "label": "Desktop app",
+      "type": "frontend"
+    }
+  ],
+  "phases": [
+    {
+      "label": "Call",
+      "steps": [
+        {
+          "from": "mcp",
+          "to": "engine",
+          "label": "Run a command by id"
+        },
+        {
+          "from": "mcp",
+          "to": "engine",
+          "label": "Read the property tree"
+        }
+      ]
+    },
+    {
+      "label": "Edit",
+      "steps": [
+        {
+          "from": "engine",
+          "to": "project",
+          "label": "Write the change"
+        },
+        {
+          "from": "engine",
+          "to": "desktop",
+          "label": "Redraw the panels"
+        }
+      ]
+    },
+    {
+      "label": "Check",
+      "steps": [
+        {
+          "from": "mcp",
+          "to": "project",
+          "label": "Read the new value"
+        }
+      ]
+    }
+  ]
+}

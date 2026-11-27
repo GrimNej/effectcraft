@@ -1,0 +1,18 @@
+[
+  {
+    "id": "cargo",
+    "why": "One command builds every crate, the desktop apps and the WebAssembly build.",
+    "alternatives": [
+      "npm",
+      "a hand-written build script"
+    ]
+  },
+  {
+    "id": "github-actions",
+    "why": "CI runs the format, lint, test, layering and asset checks on every change.",
+    "alternatives": [
+      "manual release steps",
+      "a self-hosted runner"
+    ]
+  }
+]

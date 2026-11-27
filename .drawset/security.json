@@ -1,0 +1,134 @@
+{
+  "summary": "",
+  "items": [
+    {
+      "id": "S-1",
+      "title": "No panicking shortcuts in the shipped code",
+      "detail": "Every crate denies unwrap, expect and panic outside tests, so a bad file returns an error a person can act on instead of taking the app down.",
+      "status": "ok",
+      "components": [
+        "engine",
+        "render",
+        "project"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-2",
+      "title": "Scripts may not touch files or the network unless allowed",
+      "detail": "A script can only read inside the project's folder, and writing and network access are refused until the person turns them on in Preferences.",
+      "status": "ok",
+      "components": [
+        "script"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-3",
+      "title": "Effect plug-ins run as sandboxed WebAssembly",
+      "detail": "A plug-in is a WebAssembly module that runs in an interpreter, so it cannot reach the file system or the network.",
+      "status": "ok",
+      "components": [
+        "effects"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-4",
+      "title": "A last-resort guard keeps the document when something panics",
+      "detail": "The app wraps command execution and file import in a panic boundary that turns an escaped panic into an error and leaves the project intact.",
+      "status": "ok",
+      "components": [
+        "engine",
+        "desktop"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-5",
+      "title": "No panicking shortcuts in the shipped code",
+      "detail": "Every crate denies unwrap, expect and panic outside tests, so a bad file returns an error a person can act on instead of taking the app down.",
+      "status": "ok",
+      "components": [
+        "engine",
+        "render",
+        "project"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-6",
+      "title": "Scripts may not touch files or the network unless allowed",
+      "detail": "A script can only read inside the project's folder, and writing and network access are refused until the person turns them on in Preferences.",
+      "status": "ok",
+      "components": [
+        "script"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-7",
+      "title": "Effect plug-ins run as sandboxed WebAssembly",
+      "detail": "A plug-in is a WebAssembly module that runs in an interpreter, so it cannot reach the file system or the network.",
+      "status": "ok",
+      "components": [
+        "effects"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-8",
+      "title": "A last-resort guard keeps the document when something panics",
+      "detail": "The app wraps command execution and file import in a panic boundary that turns an escaped panic into an error and leaves the project intact.",
+      "status": "ok",
+      "components": [
+        "engine",
+        "desktop"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-9",
+      "title": "No panicking shortcuts in the shipped code",
+      "detail": "Every crate denies unwrap, expect and panic outside tests, so a bad file returns an error a person can act on instead of taking the app down.",
+      "status": "ok",
+      "components": [
+        "engine",
+        "render",
+        "project"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-10",
+      "title": "Scripts may not touch files or the network unless allowed",
+      "detail": "A script can only read inside the project's folder, and writing and network access are refused until the person turns them on in Preferences.",
+      "status": "ok",
+      "components": [
+        "script"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-11",
+      "title": "Effect plug-ins run as sandboxed WebAssembly",
+      "detail": "A plug-in is a WebAssembly module that runs in an interpreter, so it cannot reach the file system or the network.",
+      "status": "ok",
+      "components": [
+        "effects"
+      ],
+      "provenance": "inferred"
+    },
+    {
+      "id": "S-12",
+      "title": "A last-resort guard keeps the document when something panics",
+      "detail": "The app wraps command execution and file import in a panic boundary that turns an escaped panic into an error and leaves the project intact.",
+      "status": "ok",
+      "components": [
+        "engine",
+        "desktop"
+      ],
+      "provenance": "inferred"
+    }
+  ]
+}

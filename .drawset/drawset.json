@@ -1,0 +1,20 @@
+{
+  "drawset": 1,
+  "project": {
+    "id": "effectcraft",
+    "name": "effectcraft",
+    "tagline": "A free, open-source compositor for motion graphics, like After Effects in Rust.",
+    "summary": "EffectCraft is a motion graphics compositor for animated titles and motion graphics. An artist builds a composition from layers, animates their properties with keyframes, stacks effects on them and renders the result to a video file or a Lottie JSON. It runs on macOS, Windows, Linux and in the browser, keeps the project as readable JSON, ships its own encoders with no FFmpeg, and lets agents drive it over MCP.",
+    "drawsetSince": "2026-11-28"
+  },
+  "settings": {
+    "brief": true,
+    "nudge": {
+      "enabled": true,
+      "threshold": 4
+    },
+    "build": {
+      "browserCheck": "on-demand"
+    }
+  }
+}

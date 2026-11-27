@@ -1,0 +1,35 @@
+{
+  "id": "D-09",
+  "area": "Architecture",
+  "title": "Every action is a command with an id",
+  "chose": "One command registry in the engine, dispatched by id",
+  "over": [
+    {
+      "name": "Callbacks straight from the interface",
+      "why": "The menus, the command line and the MCP server would each need their own copy of every action."
+    }
+  ],
+  "because": "The menus, the command line, the JSON control channel and the MCP server all run the same code, so anything a person can do an agent can do too.",
+  "tradeoff": "Every new action needs a command id, a parameter shape and an undo step before the menu shows it.",
+  "reversibility": "hard",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "engine",
+    "desktop",
+    "cli",
+    "mcp"
+  ],
+  "refs": [
+    "crates/engine/src/commands/mod.rs"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "docs/architecture.md §6",
+    "crates/engine/src/lib.rs",
+    "README.md"
+  ],
+  "needsConfirm": true
+}

@@ -1,0 +1,32 @@
+{
+  "id": "D-15",
+  "area": "Backend",
+  "title": "Scripts edit the project only through engine commands",
+  "chose": "A script reads through a query channel and writes through commands",
+  "over": [
+    {
+      "name": "Let a script mutate the document directly",
+      "why": "It would be faster to write, but the change would skip the undo history and the checks the interface does."
+    }
+  ],
+  "because": "Every scripted change is then undoable and identical to the same change made in the interface.",
+  "tradeoff": "A script can only reach what the command registry exposes.",
+  "reversibility": "medium",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "script",
+    "engine"
+  ],
+  "refs": [
+    "crates/script/src/prelude.js"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "docs/architecture.md §5a",
+    "crates/script/src/prelude.js"
+  ],
+  "needsConfirm": true
+}

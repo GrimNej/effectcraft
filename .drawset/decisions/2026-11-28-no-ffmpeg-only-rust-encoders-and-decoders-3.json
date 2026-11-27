@@ -1,0 +1,34 @@
+{
+  "id": "D-18",
+  "area": "Infra",
+  "title": "No FFmpeg, only Rust encoders and decoders",
+  "chose": "FilmCraft's codecs plus EffectCraft's own VP9, AV1, HEVC and Opus encoders",
+  "over": [
+    {
+      "name": "FFmpeg as a subprocess",
+      "why": "It would cover more formats sooner, but it adds a system dependency to every install and platform."
+    }
+  ],
+  "because": "One installer covers every platform and every format, and there is no external binary to ship or licence.",
+  "tradeoff": "Some encoders match FFmpeg's quality only after tuning, and the newest FFmpeg formats are not there.",
+  "reversibility": "hard",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "export",
+    "media"
+  ],
+  "refs": [
+    "crates/export/src/encode.rs",
+    "crates/media/src/lib.rs"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "README.md",
+    "CLAUDE.md",
+    "docs/architecture.md §1"
+  ],
+  "needsConfirm": true
+}

@@ -1,0 +1,32 @@
+{
+  "id": "D-11",
+  "area": "Data",
+  "title": "The project file is readable JSON",
+  "chose": "A versioned .ecproj JSON file, with .ecprojx as XML",
+  "over": [
+    {
+      "name": "A binary project file like After Effects' .aep",
+      "why": "It would load faster, but it would not diff in version control and a person could not read it."
+    }
+  ],
+  "because": "Projects diff cleanly in version control, and a person can read and fix a project by hand.",
+  "tradeoff": "Large projects parse more slowly than a binary format would.",
+  "reversibility": "medium",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "project"
+  ],
+  "refs": [
+    "crates/project/src/lib.rs"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "README.md",
+    "docs/architecture.md §3",
+    "crates/project/src/lib.rs"
+  ],
+  "needsConfirm": true
+}

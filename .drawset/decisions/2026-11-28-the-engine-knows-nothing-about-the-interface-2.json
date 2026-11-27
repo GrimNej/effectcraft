@@ -1,0 +1,34 @@
+{
+  "id": "D-14",
+  "area": "Architecture",
+  "title": "The engine knows nothing about the interface",
+  "chose": "Crates layered L0 to L6, with cargo xtask layers enforcing the rule",
+  "over": [
+    {
+      "name": "One crate with the interface mixed in",
+      "why": "It would build faster to write, but the core could never run in the browser or headless."
+    }
+  ],
+  "because": "The same engine runs the desktop app, the command line and the browser build, and the layering check fails the build when a lower crate reaches for a UI library.",
+  "tradeoff": "Work has to cross crate boundaries, and every change touches more than one Cargo.toml.",
+  "reversibility": "hard",
+  "status": "accepted",
+  "provenance": "inferred",
+  "date": "2026-11-28",
+  "by": "Drawset adoption",
+  "components": [
+    "engine",
+    "render",
+    "desktop"
+  ],
+  "refs": [
+    "xtask/"
+  ],
+  "confidence": "high",
+  "inferredFrom": [
+    "docs/architecture.md §1",
+    "CLAUDE.md",
+    "xtask/"
+  ],
+  "needsConfirm": true
+}

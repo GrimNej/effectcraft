@@ -1,0 +1,83 @@
+[
+  {
+    "id": "Q-1",
+    "question": "Why does File > Export > Adobe Premiere Pro Project... write a Final Cut Pro XML file?",
+    "context": "The menu keeps the After Effects label, but the file written is .xml, which Premiere Pro imports. The reason for the label is not recorded.",
+    "options": [
+      "Keep the After Effects label",
+      "Rename the menu item to the format"
+    ]
+  },
+  {
+    "id": "Q-2",
+    "question": "When does the GPU compositor become the default instead of an option?",
+    "context": "The CPU path is the reference today and the CLI needs --gpu to turn the GPU path on.",
+    "options": [
+      "Keep the CPU default",
+      "Make the GPU the default when a card is present"
+    ]
+  },
+  {
+    "id": "Q-3",
+    "question": "What is the public replacement for the gitignored plan/ directory?",
+    "context": "CLAUDE.md and AGENTS.md tell agents to read plan/STATUS.md and plan/execution-plan.md, but those files are maintainer-local and not in the repository.",
+    "options": [
+      "Point the docs at docs/ only",
+      "Publish the plan directory"
+    ]
+  },
+  {
+    "id": "Q-4",
+    "question": "Why does File > Export > Adobe Premiere Pro Project... write a Final Cut Pro XML file?",
+    "context": "The menu keeps the After Effects label, but the file written is .xml, which Premiere Pro imports. The reason for the label is not recorded.",
+    "options": [
+      "Keep the After Effects label",
+      "Rename the menu item to the format"
+    ]
+  },
+  {
+    "id": "Q-5",
+    "question": "When does the GPU compositor become the default instead of an option?",
+    "context": "The CPU path is the reference today and the CLI needs --gpu to turn the GPU path on.",
+    "options": [
+      "Keep the CPU default",
+      "Make the GPU the default when a card is present"
+    ]
+  },
+  {
+    "id": "Q-6",
+    "question": "What is the public replacement for the gitignored plan/ directory?",
+    "context": "CLAUDE.md and AGENTS.md tell agents to read plan/STATUS.md and plan/execution-plan.md, but those files are maintainer-local and not in the repository.",
+    "options": [
+      "Point the docs at docs/ only",
+      "Publish the plan directory"
+    ]
+  },
+  {
+    "id": "Q-7",
+    "question": "Why does File > Export > Adobe Premiere Pro Project... write a Final Cut Pro XML file?",
+    "context": "The menu keeps the After Effects label, but the file written is .xml, which Premiere Pro imports. The reason for the label is not recorded.",
+    "options": [
+      "Keep the After Effects label",
+      "Rename the menu item to the format"
+    ]
+  },
+  {
+    "id": "Q-8",
+    "question": "When does the GPU compositor become the default instead of an option?",
+    "context": "The CPU path is the reference today and the CLI needs --gpu to turn the GPU path on.",
+    "options": [
+      "Keep the CPU default",
+      "Make the GPU the default when a card is present"
+    ]
+  },
+  {
+    "id": "Q-9",
+    "question": "What is the public replacement for the gitignored plan/ directory?",
+    "context": "CLAUDE.md and AGENTS.md tell agents to read plan/STATUS.md and plan/execution-plan.md, but those files are maintainer-local and not in the repository.",
+    "options": [
+      "Point the docs at docs/ only",
+      "Publish the plan directory"
+    ]
+  }
+]

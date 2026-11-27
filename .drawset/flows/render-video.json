@@ -1,0 +1,99 @@
+{
+  "id": "render-video",
+  "title": "Render a composition to a video file",
+  "summary": "A person queues a composition, the engine draws each frame and the encoders write the file.",
+  "participants": [
+    {
+      "id": "desktop",
+      "label": "Desktop app",
+      "type": "frontend"
+    },
+    {
+      "id": "engine",
+      "label": "Command engine",
+      "type": "backend"
+    },
+    {
+      "id": "render",
+      "label": "Compositor",
+      "type": "backend"
+    },
+    {
+      "id": "effects",
+      "label": "Effect library",
+      "type": "backend"
+    },
+    {
+      "id": "media",
+      "label": "Footage",
+      "type": "backend"
+    },
+    {
+      "id": "export",
+      "label": "Output encoders",
+      "type": "backend"
+    }
+  ],
+  "phases": [
+    {
+      "label": "Queue",
+      "steps": [
+        {
+          "from": "desktop",
+          "to": "engine",
+          "label": "Add the item to the queue"
+        },
+        {
+          "from": "engine",
+          "to": "export",
+          "label": "Send the output settings"
+        }
+      ]
+    },
+    {
+      "label": "Draw each frame",
+      "steps": [
+        {
+          "from": "engine",
+          "to": "render",
+          "label": "Ask for the frame at a time"
+        },
+        {
+          "from": "render",
+          "to": "media",
+          "label": "Fetch the footage frames"
+        },
+        {
+          "from": "media",
+          "to": "render",
+          "label": "Return the decoded frames"
+        },
+        {
+          "from": "render",
+          "to": "effects",
+          "label": "Run the effects on the layer"
+        },
+        {
+          "from": "effects",
+          "to": "render",
+          "label": "Return the effect result"
+        }
+      ]
+    },
+    {
+      "label": "Write the file",
+      "steps": [
+        {
+          "from": "render",
+          "to": "export",
+          "label": "Send the finished frames"
+        },
+        {
+          "from": "export",
+          "to": "engine",
+          "label": "Report the result"
+        }
+      ]
+    }
+  ]
+}
