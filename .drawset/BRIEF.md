@@ -1,4 +1,4 @@
-Drawset brief, effectcraft (built 00:54, 80c5526). A free, open-source compositor for motion graphics, like After Effects in Rust.
+Drawset brief, effectcraft (built 00:54, 6873205). A free, open-source compositor for motion graphics, like After Effects in Rust.
 Stack: GitHub Actions, Cargo.
 Parts: desktop, engine, render, project, export, effects, media, gpu, cli, mcp, script, web. Main flows: an agent edits a composition, render a composition to a video file.
 Open question Q-1: why does File > Export > Adobe Premiere Pro Project... write a Final Cut Pro XML file? (8 more open)
